@@ -1,6 +1,8 @@
 import { Restaurant, Category, MenuItem, Order, TableInfo, AdminUser, DashboardStats } from '../types';
 
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_URL?.trim()
+  ? new URL('/api', import.meta.env.VITE_API_URL).toString().replace(/\/$/, '')
+  : '/api';
 
 const getHeaders = (includeAuth = false): HeadersInit => {
   const headers: HeadersInit = {

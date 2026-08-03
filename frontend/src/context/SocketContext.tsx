@@ -14,8 +14,7 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [isConnected, setIsConnected] = useState<boolean>(false);
 
   useEffect(() => {
-    // In production / proxy dev, window.location.origin connects seamlessly
-    const socketUrl = window.location.origin;
+    const socketUrl = (import.meta.env.VITE_SOCKET_URL?.trim() || window.location.origin).replace(/\/$/, '');
     const newSocket = io(socketUrl, {
       transports: ['websocket', 'polling'],
       reconnectionAttempts: 10,

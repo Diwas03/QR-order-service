@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: restaurant-qr-ordering
+    env: node
+    plan: free
+    buildCommand: |
+      cd frontend && npm install && npm run build
+      cd ../backend && npm install && npm run build
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://YOUR-APP-NAME.onrender.com
+      - key: DATABASE_URL
+        value: file:./dev.db
